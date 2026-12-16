@@ -54,7 +54,7 @@
     <main>
       <h1>Privacy Policy</h1>
       <p class="meta">
-        <strong>Slaydoku</strong> by <strong>Clayver Games</strong> • Effective Date: December 15, 2026
+        <strong>Slaydoku</strong> by <strong>Clayver Games</strong> • Effective Date: December 16, 2026
       </p>
 
       <p>
@@ -68,14 +68,14 @@
       <h2>1. Local Device Storage (Zero Account Registration)</h2>
       <p>
         Your core game save—including campaign stages, daily streaks, coins, diamonds, spin tickets,
-        unlocked pup breeds, avatars, frames, chosen display name, random 10-digit numeric Player ID, and
-        accessibility or theme preferences—is stored locally on your device using browser
-        <code>localStorage</code> and native Android Preferences. We do <strong>not</strong> require account
-        registration, email addresses, passwords, phone numbers, real names, contacts, camera, microphone, or
-        GPS location to play Slaydoku.
+        unlocked pup breeds, avatars, frames, chosen display name, random 10-digit numeric Player ID,
+        local-only puzzle difficulty personalization (DDA), and accessibility or theme preferences—is
+        stored locally on your device using browser <code>localStorage</code> and native Android
+        Preferences. We do <strong>not</strong> require account registration, email addresses, passwords,
+        phone numbers, real names, contacts, camera, microphone, or GPS location to play Slaydoku.
       </p>
 
-      <h2>2. Online Multiplayer, Presence, Friend Lookup &amp; Leaderboards (Google Firebase)</h2>
+      <h2>2. Online Multiplayer, Presence, Friend Requests &amp; Leaderboards (Google Firebase)</h2>
       <p>
         When your device is connected to the internet, Slaydoku uses <strong>Google Firebase Realtime
         Database</strong> (encrypted in transit via HTTPS/TLS) strictly to power online social features,
@@ -85,16 +85,19 @@
       <ul>
         <li>
           <strong>Online Presence, Friend Lookup &amp; Leaderboards:</strong> Your random 10-digit Player ID,
-          chosen display name, equipped pup avatar and frame, current campaign stage, PvP win/loss counts,
-          1v1 Duel winning coins, Paw Pass status, selected country flag code, and weekly 7-day Lightning Pup
-          clear counts and solve times—so friends can look up genuine Player IDs, see when friends are
-          online, and view live leaderboards.
+          chosen display name, equipped pup avatar and frame, Profile XP level, current campaign stage, PvP
+          win/loss counts, 1v1 Duel winning coins, Paw Pass status, selected country code, and weekly 7-day
+          Lightning Pup clear counts and solve times—so friends can look up genuine Player IDs, see when
+          friends are online, match fairly by XP level, and view live leaderboards.
         </li>
         <li>
-          <strong>Play With Friends Rooms, Direct Invites &amp; 1v1 Duel Matchmaking:</strong> Temporary
-          6-character room codes, board sizes, live match progress, solution proofs, matchmaking queue slots,
-          and ephemeral friend room invites used solely to pair players and synchronize active matches.
-          Temporary room and invite records are deleted or overwritten after matches conclude.
+          <strong>Play With Friends Rooms, Friend Requests &amp; 1v1 Duel Matchmaking:</strong> Temporary
+          6-character room codes, board sizes (5&times;5–10&times;10), live match progress, solution proofs
+          with relative per-pup placement timestamps (used solely to resolve exact simultaneous finish ties
+          fairly), matchmaking queue slots, ephemeral friend room invites, and bidirectional post-match
+          friend-request mailboxes used solely to pair players, add friends, and synchronize active matches.
+          Temporary room, matchmaking, and invite records are deleted or overwritten after matches or
+          requests conclude.
         </li>
         <li>
           <strong>App Integrity &amp; Anti-Abuse (Firebase App Check / Google Play Integrity):</strong>
@@ -163,8 +166,8 @@
         </li>
         <li>
           <strong>In-App Full Reset (Local + Online Deletion):</strong> You can permanently erase your local
-          device save <em>and</em> delete your associated online Firebase presence record, invite mailbox,
-          and leaderboard directory entry at any time inside Slaydoku via
+          device save <em>and</em> delete your associated online Firebase presence record, room invite
+          mailbox, friend-request mailbox, and leaderboard directory entry at any time inside Slaydoku via
           <em>Settings → Reset Local Progress &amp; Data</em>.
         </li>
         <li>
