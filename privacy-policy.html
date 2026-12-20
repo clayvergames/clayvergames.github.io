@@ -12,6 +12,7 @@
         --ink: #4a3528;
         --muted: #7a6252;
         --accent: #ec6b52;
+        --chip-bg: #fbf1e4;
       }
       @media (prefers-color-scheme: dark) {
         :root {
@@ -21,6 +22,7 @@
           --ink: #f7f1e8;
           --muted: #b9aca0;
           --accent: #ff9a76;
+          --chip-bg: #362c27;
         }
       }
       * { box-sizing: border-box; }
@@ -33,7 +35,7 @@
         line-height: 1.65;
       }
       main {
-        max-width: 760px;
+        max-width: 780px;
         margin: 0 auto;
         background: var(--card);
         border: 1.5px solid var(--border);
@@ -41,10 +43,19 @@
         padding: 32px 28px;
       }
       h1 { margin: 0 0 6px; font-size: 1.9rem; }
-      h2 { margin: 26px 0 8px; font-size: 1.15rem; color: var(--accent); }
+      h2 { margin: 28px 0 10px; font-size: 1.15rem; color: var(--accent); }
       p, li { color: var(--ink); font-size: 0.96rem; }
-      .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 22px; }
+      .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
+      .summary-box {
+        background: var(--chip-bg);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 16px 18px;
+        margin: 18px 0 22px;
+      }
+      .summary-box strong { color: var(--ink); }
       ul { padding-left: 20px; }
+      li { margin-bottom: 6px; }
       a { color: var(--accent); }
       code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; }
       footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
@@ -54,55 +65,85 @@
     <main>
       <h1>Privacy Policy</h1>
       <p class="meta">
-        <strong>Slaydoku</strong> by <strong>Clayver Games</strong> • Effective Date: December 16, 2026
+        <strong>Slaydoku</strong> by <strong>Clayver Games</strong> &bull; Android Package:
+        <code>com.slaydoku.pups</code> &bull; Effective Date: December 20, 2026
       </p>
 
       <p>
         Clayver Games ("we", "our", or "us") built <strong>Slaydoku</strong> (Android package ID
-        <code>com.slaydoku.pups</code>) as a mobile logic puzzle game. This Privacy Policy explains what
-        information is stored on your device, what non-personal gameplay data is synced for online
-        multiplayer and leaderboards, how Google AdMob and Firebase operate, and how you can manage or
-        permanently delete your data.
+        <code>com.slaydoku.pups</code>) as a mobile logic deduction puzzle game. This Privacy Policy explains
+        what information is stored locally on your device, what non-personal gameplay data is synced for
+        online multiplayer and leaderboards, how Google Firebase and Google AdMob operate, and how you can
+        manage consent or permanently delete your data.
       </p>
 
-      <h2>1. Local Device Storage (Zero Account Registration)</h2>
+      <div class="summary-box">
+        <strong>Privacy at a Glance:</strong> No account, email, phone number, contacts, camera, microphone,
+        SMS, or GPS location required. Solo Campaign, Daily Puzzles, and Zen Park work offline. Online
+        multiplayer uses a random 10-digit Player ID via Firebase over HTTPS/TLS. Ads use Google AdMob with
+        regional consent controls (Google UMP) and a General (<code>G</code>) ad rating. Delete all local and
+        online data anytime under <em>Settings &rarr; Reset Data</em>.
+      </div>
+
+      <h2>1. Local Device Storage, Performance &amp; Integrity (No Account Required)</h2>
       <p>
-        Your core game save—including campaign stages, daily streaks, coins, diamonds, spin tickets,
-        unlocked pup breeds, avatars, frames, chosen display name, random 10-digit numeric Player ID,
-        local-only puzzle difficulty personalization (DDA), and accessibility or theme preferences—is
-        stored locally on your device using browser <code>localStorage</code> and native Android
-        Preferences. We do <strong>not</strong> require account registration, email addresses, passwords,
-        phone numbers, real names, contacts, camera, microphone, or GPS location to play Slaydoku.
+        Slaydoku does <strong>not</strong> require user registration, accounts, emails, phone numbers, or
+        passwords, and never requests access to your contacts, camera, microphone, SMS, or precise GPS
+        location. The following information is stored and processed strictly on your device:
       </p>
+      <ul>
+        <li>
+          <strong>Local Game Progress &amp; Preferences:</strong> Campaign stages, daily streaks, monthly
+          trophies, virtual Coins, Diamonds, Spin Tickets, unlocked items, avatars, frames, chosen display
+          name, random 10-digit numeric Player ID, local-only puzzle difficulty personalization (DDA), and
+          accessibility or theme preferences (Dark Mode, Colorblind Patterns, Large Text, Smooth Mode) are
+          stored locally using browser <code>localStorage</code> and Android Preferences.
+        </li>
+        <li>
+          <strong>On-Device Hardware Performance Detection (Smooth Mode):</strong> To keep animations smooth
+          across devices, Slaydoku locally inspects basic device performance indicators (such as Android
+          low-RAM/total RAM tier, CPU core count, Android API level, local WebGL renderer capability, and
+          local frame timing). These hardware signals are evaluated strictly on-device and are
+          <strong>never uploaded or shared</strong> with Clayver Games or any third party.
+        </li>
+        <li>
+          <strong>On-Device Save Signing &amp; Competitive Fair Play:</strong> Local save files are signed
+          on-device using <strong>Android Keystore</strong> HMAC-SHA256 to protect progress against corruption
+          or tampering. During active 1v1 Duels and Play With Friends matches, Android
+          <code>FLAG_SECURE</code> temporarily restricts screenshots and screen recording to prevent
+          cheating; Slaydoku never captures, records, or transmits your screen.
+        </li>
+      </ul>
 
       <h2>2. Online Multiplayer, Presence, Friend Requests &amp; Leaderboards (Google Firebase)</h2>
       <p>
-        When your device is connected to the internet, Slaydoku uses <strong>Google Firebase Realtime
-        Database</strong> (encrypted in transit via HTTPS/TLS) strictly to power online social features,
-        live matches, and friend leaderboards. No personal contact information is ever uploaded. The
-        following gameplay-only fields may be transmitted:
+        When your device is connected to the internet and you use online features, Slaydoku uses
+        <strong>Google Firebase Realtime Database</strong> (encrypted in transit via HTTPS/TLS) strictly to
+        power multiplayer rooms, 1v1 matchmaking, friend requests, and leaderboards. No personal contact
+        information is ever uploaded. The following non-personal gameplay fields may be transmitted:
       </p>
       <ul>
         <li>
           <strong>Online Presence, Friend Lookup &amp; Leaderboards:</strong> Your random 10-digit Player ID,
-          chosen display name, equipped pup avatar and frame, Profile XP level, current campaign stage, PvP
-          win/loss counts, 1v1 Duel winning coins, Paw Pass status, selected country code, and weekly 7-day
-          Lightning Pup clear counts and solve times—so friends can look up genuine Player IDs, see when
-          friends are online, match fairly by XP level, and view live leaderboards.
+          chosen display name (subject to automated safety filtering), equipped avatar and frame,
+          Profile XP level, current campaign stage, PvP win/loss counts, 1v1 Duel winning coins, Paw Pass
+          status, selected country code, and weekly 7-day Lightning Pup clear counts and solve times&mdash;so
+          friends can look up Player IDs, see online status, match fairly by XP level, and view live
+          leaderboards.
         </li>
         <li>
-          <strong>Play With Friends Rooms, Friend Requests &amp; 1v1 Duel Matchmaking:</strong> Temporary
-          6-character room codes, board sizes (5&times;5–10&times;10), live match progress, solution proofs
-          with relative per-pup placement timestamps (used solely to resolve exact simultaneous finish ties
-          fairly), matchmaking queue slots, ephemeral friend room invites, and bidirectional post-match
-          friend-request mailboxes used solely to pair players, add friends, and synchronize active matches.
-          Temporary room, matchmaking, and invite records are deleted or overwritten after matches or
-          requests conclude.
+          <strong>Play With Friends Rooms (2&ndash;5 Players), Friend Requests &amp; 6-Tier 1v1 Duel
+          Matchmaking:</strong> Temporary 6-character room codes, board sizes (5&times;5&ndash;10&times;10),
+          live match progress, solution proofs with relative per-pup placement timestamps (used solely to
+          resolve simultaneous finish ties fairly), matchmaking queue slots, ephemeral friend room invites,
+          and bidirectional post-match friend-request mailboxes used solely to pair players, add friends, and
+          synchronize active matches. Temporary room, matchmaking, and invite records are automatically
+          deleted or overwritten after matches or requests conclude.
         </li>
         <li>
           <strong>App Integrity &amp; Anti-Abuse (Firebase App Check / Google Play Integrity):</strong>
           Anonymous app and device integrity tokens may be processed to verify genuine Slaydoku builds and
-          block automated spam or tampering.
+          block automated bots, spam, or tampering.
         </li>
       </ul>
       <ul>
@@ -114,17 +155,18 @@
         </li>
       </ul>
 
-      <h2>3. Advertising &amp; Consent (Google AdMob)</h2>
+      <h2>3. Advertising &amp; Consent Management (Google AdMob)</h2>
       <p>
-        Slaydoku uses <strong>Google AdMob</strong> to display strictly optional rewarded video ads (only
-        when you explicitly choose to watch an ad for an in-game reward or retry) and occasional skippable
-        interstitial ads between completed matches (never mid-puzzle and never during live rematches).
-        Google Mobile Ads SDK may collect and process the following categories for ad delivery, frequency
-        capping, fraud prevention, and—where permitted by your consent choices—personalized advertising:
+        Slaydoku uses <strong>Google AdMob</strong> (Google Mobile Ads SDK) to display strictly optional
+        rewarded video ads (only when you explicitly tap to watch an ad for an in-game reward or hint) and
+        occasional skippable interstitial ads between completed matches (never mid-puzzle and never between
+        live rematches). Google Mobile Ads SDK may collect and process the following categories for ad
+        delivery, frequency capping, analytics, fraud prevention, and&mdash;where permitted by your consent
+        choices&mdash;personalized advertising:
       </p>
       <ul>
         <li><strong>Approximate location</strong> (derived from your IP address)</li>
-        <li><strong>App interactions</strong> (such as ad impressions, views, and taps)</li>
+        <li><strong>App interactions</strong> (such as ad impressions, views, and clicks)</li>
         <li><strong>Diagnostics</strong> (crash logs and performance telemetry)</li>
         <li><strong>Device or other IDs</strong> (including the Android Advertising ID and App Set ID)</li>
       </ul>
@@ -137,61 +179,61 @@
         </li>
         <li>
           <strong>In-App Consent Management (Google UMP):</strong> Where required by regional laws (including
-          EEA, UK, Switzerland GDPR and applicable US state privacy laws), Slaydoku requests your consent
-          before initializing ads, and you can review, manage, or withdraw ad consent anytime inside Slaydoku
-          under <em>Settings → Privacy &amp; Ad Settings</em>.
+          EEA, UK, and Switzerland GDPR/FADP and applicable US state privacy laws), Slaydoku requests your
+          consent before initializing ads. You can review, update, or withdraw your ad consent anytime inside
+          Slaydoku under <em>Settings &rarr; Privacy &amp; Ad Settings</em>.
         </li>
         <li>
           <strong>Device-Level Ad Controls:</strong> You can reset or delete your Android Advertising ID at
-          any time in Android under <em>Settings → Privacy → Ads</em>.
+          any time in Android under <em>Settings &rarr; Privacy &rarr; Ads</em>.
         </li>
       </ul>
 
-      <h2>4. Children's Privacy</h2>
+      <h2>4. Children&rsquo;s Privacy &amp; Target Audience (13+)</h2>
       <p>
-        Slaydoku is intended for a general puzzle audience aged <strong>13 and older</strong> and is not
-        directed to children under 13 (or the applicable digital consent age in your country). We do not
-        knowingly collect personal information from children. All ad requests enforce a
-        <strong>General (<code>G</code>)</strong> maximum ad content rating. If you are a parent or guardian
-        and believe a child has submitted personal data, please contact us at
+        Slaydoku is a logic deduction puzzle game designed and intended for a general audience aged
+        <strong>13 and older</strong> (or the applicable digital consent age in your country) and is
+        <strong>not</strong> directed to children under 13. We do not knowingly collect personal information
+        from children under 13. All ad requests enforce a <strong>General (<code>G</code>)</strong> maximum ad
+        content rating. If you are a parent or legal guardian and believe a child under 13 has provided
+        information through Slaydoku, please contact us at
         <a href="mailto:clayvergames.support@gmail.com"><strong>clayvergames.support@gmail.com</strong></a>
-        for prompt removal.
+        so we can promptly investigate and remove it.
       </p>
 
       <h2>5. Data Retention, Security &amp; Complete Data Deletion</h2>
       <ul>
         <li>
-          <strong>Encryption in Transit:</strong> All network requests to Google Firebase and Google AdMob
-          require HTTPS/TLS encryption; cleartext HTTP traffic is disabled at the Android OS level.
+          <strong>Encryption in Transit:</strong> All network traffic to Google Firebase and Google AdMob
+          requires HTTPS/TLS encryption; cleartext HTTP traffic is disabled at the Android OS level.
         </li>
         <li>
-          <strong>In-App Full Reset (Local + Online Deletion):</strong> You can permanently erase your local
-          device save <em>and</em> delete your associated online Firebase presence record, room invite
-          mailbox, friend-request mailbox, and leaderboard directory entry at any time inside Slaydoku via
-          <em>Settings → Reset Local Progress &amp; Data</em>.
-        </li>
-        <li>
-          <strong>Device &amp; Email Deletion Options:</strong> You may also clear local data via Android
-          (<em>Settings → Apps → Slaydoku → Storage → Clear data</em>), uninstall the app, or email
+          <strong>Complete Local &amp; Online Data Deletion:</strong> You can permanently erase all local
+          game data AND delete your online presence record, room invite mailbox, friend-request mailbox, and
+          directory entry anytime inside Slaydoku via <em>Settings &rarr; Reset Data</em>, or by uninstalling
+          the app (which removes all local device data). You may also request deletion of any online
+          multiplayer record by emailing
           <a href="mailto:clayvergames.support@gmail.com"><strong>clayvergames.support@gmail.com</strong></a>
-          with your 10-digit Player ID to request manual server deletion.
+          with your 10-digit Player ID.
         </li>
         <li>
-          <strong>Ephemeral Rooms &amp; AdMob Retention:</strong> Multiplayer room and matchmaking entries
-          are ephemeral and deleted or overwritten after matches end. Data processed by Google AdMob is
-          governed by Google's retention policies.
+          <strong>Ephemeral Rooms &amp; AdMob Retention:</strong> Multiplayer room and matchmaking entries are
+          ephemeral and deleted or overwritten once matches conclude. Data processed by Google AdMob is
+          governed by Google&rsquo;s retention policies.
         </li>
       </ul>
 
       <h2>6. Global Regional Rights, Terms &amp; Grievance Contact</h2>
       <p>
-        Depending on where you live—including the EEA/UK/Switzerland (GDPR), US states (CCPA/CPRA and other
-        state privacy laws), India (Digital Personal Data Protection Act / DPDP), and Brazil (LGPD)—you may
-        have rights to access, correct, delete, or withdraw consent regarding your data.
+        Depending on your jurisdiction&mdash;including the EEA, UK, and Switzerland (GDPR / UK GDPR / FADP),
+        US states (CCPA/CPRA and applicable state privacy laws), India (Digital Personal Data Protection Act /
+        DPDP), and Brazil (LGPD)&mdash;you may have rights to access, correct, delete, or withdraw consent
+        regarding data associated with your use of the app. We do not sell your personal information for
+        money.
       </p>
       <p>
-        <strong>Privacy &amp; Grievance Contact:</strong> Clayver Games —
-        <a href="mailto:clayvergames.support@gmail.com"><strong>clayvergames.support@gmail.com</strong></a>.
+        <strong>Privacy &amp; Grievance Contact:</strong> Clayver Games &mdash;
+        <a href="mailto:clayvergames.support@gmail.com"><strong>clayvergames.support@gmail.com</strong></a>
       </p>
       <p>
         <strong>Terms &amp; Conditions:</strong> Use of Slaydoku is also governed by our
@@ -199,7 +241,7 @@
       </p>
       <p>
         <strong>Changes to This Policy:</strong> We may update this Privacy Policy as Slaydoku evolves. Any
-        updates will be published at this URL with an updated Effective Date.
+        changes will be published at this URL with an updated Effective Date.
       </p>
 
       <footer>
