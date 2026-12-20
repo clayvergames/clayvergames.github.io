@@ -71,21 +71,70 @@
 
       <p>
         Clayver Games ("we", "our", or "us") built <strong>Slaydoku</strong> (Android package ID
-        <code>com.slaydoku.pups</code>) as a mobile logic deduction puzzle game. This Privacy Policy explains
-        what information is stored locally on your device, what non-personal gameplay data is synced for
-        online multiplayer and leaderboards, how Google Firebase and Google AdMob operate, and how you can
-        manage consent or permanently delete your data.
+        <code>com.slaydoku.pups</code>) as a mobile logic puzzle game for players of all ages, including
+        children, families, teens, and adults. This Privacy Policy explains how Slaydoku protects children
+        through a <strong>neutral age screen</strong> and <strong>Families-Safe Mode</strong>, what
+        information is stored locally on your device, what non-personal gameplay data is synced for older
+        players (13+) who use online features, how Google Firebase and Google AdMob operate, and how you or
+        a parent/guardian can manage consent or permanently delete data.
       </p>
 
       <div class="summary-box">
-        <strong>Privacy at a Glance:</strong> No account, email, phone number, contacts, camera, microphone,
-        SMS, or GPS location required. Solo Campaign, Daily Puzzles, and Zen Park work offline. Online
-        multiplayer uses a random 10-digit Player ID via Firebase over HTTPS/TLS. Ads use Google AdMob with
-        regional consent controls (Google UMP) and a General (<code>G</code>) ad rating. Delete all local and
-        online data anytime under <em>Settings &rarr; Reset Data</em>.
+        <strong>Privacy &amp; Families Summary:</strong> No account, email, phone number, contacts, camera,
+        microphone, SMS, or GPS location required. On first launch, a <strong>neutral age screen</strong>
+        configures the experience appropriately: players under 13 (or the regional digital consent age) are
+        placed in <strong>Families-Safe Mode</strong> (offline-only solo play, no free-text usernames or
+        stranger multiplayer, zero Android Advertising ID transmission, and strictly child-directed
+        non-personalized General <code>G</code> ads via a Google Play Families Self-Certified Ads SDK&mdash;or
+        no ads). Delete all local and online data anytime under <em>Settings &rarr; Reset Data</em>.
       </div>
 
-      <h2>1. Local Device Storage, Performance &amp; Integrity (No Account Required)</h2>
+      <h2>1. Mixed Audience, Neutral Age Screen &amp; Children&rsquo;s Privacy (Families-Safe Mode)</h2>
+      <p>
+        Slaydoku is a mixed-audience app designed for everyone, including families and children under 13 (or
+        the applicable digital consent age in your jurisdiction, such as 13&ndash;16 under GDPR/UK GDPR), and
+        complies with COPPA, GDPR-K, India DPDP, and <strong>Google Play Families Policy Requirements</strong>.
+      </p>
+      <ul>
+        <li>
+          <strong>Neutral Age Screen:</strong> On first launch&mdash;before any ad SDK initializes or any
+          online sync occurs&mdash;Slaydoku displays a neutral age screen asking the player to enter their
+          age or birth year without encouraging or hinting at any particular answer. The selected age bracket
+          is stored strictly locally on-device and is never uploaded to our servers.
+        </li>
+        <li>
+          <strong>Zero Personal Information &amp; Zero Persistent Ad Identifiers for Children:</strong> In
+          <strong>Families-Safe Mode</strong> (for users under 13 or the applicable digital consent age),
+          Slaydoku does <strong>not</strong> collect, transmit, or share personal information, Android
+          Advertising ID (AAID), App Set ID, or behavioral tracking identifiers.
+        </li>
+        <li>
+          <strong>Google Play Families Self-Certified Ads Only:</strong> Slaydoku uses only
+          <strong>Google AdMob (Google Mobile Ads SDK)</strong>, which is a Google Play Families
+          Self-Certified Ads SDK. For child users in Families-Safe Mode, all ad requests enforce
+          <code>tagForChildDirectedTreatment = true</code>,
+          <code>tagForUnderAgeOfConsent = true</code>,
+          <code>MaxAdContentRating = G</code> (General), and strictly non-personalized contextual ads only
+          (no behavioral targeting, no remarketing, and no AAID transmission), or ads are disabled entirely.
+        </li>
+        <li>
+          <strong>Safe Offline-Only Play for Children (No UGC / No Stranger Multiplayer):</strong> In
+          Families-Safe Mode, online 1v1 Duel matchmaking, Play With Friends rooms, friend-request mailboxes,
+          online leaderboards, Firebase presence syncing, and free-text custom display names are disabled.
+          Child players enjoy the complete offline Solo Campaign, Daily Puzzles, and Zen Park locally on their
+          device with safe preset profiles.
+        </li>
+        <li>
+          <strong>Parental Rights &amp; Support:</strong> Parents and legal guardians may inspect or erase
+          all local app data at any time via <em>Settings &rarr; Reset Data</em> or by uninstalling the app.
+          If you believe a child has submitted personal information or have any Families privacy question,
+          contact us at
+          <a href="mailto:clayvergames.support@gmail.com"><strong>clayvergames.support@gmail.com</strong></a>
+          for prompt assistance and removal.
+        </li>
+      </ul>
+
+      <h2>2. Local Device Storage, Performance &amp; Integrity (No Account Required)</h2>
       <p>
         Slaydoku does <strong>not</strong> require user registration, accounts, emails, phone numbers, or
         passwords, and never requests access to your contacts, camera, microphone, SMS, or precise GPS
@@ -94,10 +143,11 @@
       <ul>
         <li>
           <strong>Local Game Progress &amp; Preferences:</strong> Campaign stages, daily streaks, monthly
-          trophies, virtual Coins, Diamonds, Spin Tickets, unlocked items, avatars, frames, chosen display
-          name, random 10-digit numeric Player ID, local-only puzzle difficulty personalization (DDA), and
-          accessibility or theme preferences (Dark Mode, Colorblind Patterns, Large Text, Smooth Mode) are
-          stored locally using browser <code>localStorage</code> and Android Preferences.
+          trophies, virtual Coins, Diamonds, Spin Tickets, unlocked items, avatars, frames, local age-gate
+          status, chosen display name (13+ only), random 10-digit numeric Player ID,
+          local-only puzzle difficulty personalization (DDA), and accessibility or theme preferences (Dark
+          Mode, Colorblind Patterns, Large Text, Smooth Mode) are stored locally using browser
+          <code>localStorage</code> and Android Preferences.
         </li>
         <li>
           <strong>On-Device Hardware Performance Detection (Smooth Mode):</strong> To keep animations smooth
@@ -109,18 +159,20 @@
         <li>
           <strong>On-Device Save Signing &amp; Competitive Fair Play:</strong> Local save files are signed
           on-device using <strong>Android Keystore</strong> HMAC-SHA256 to protect progress against corruption
-          or tampering. During active 1v1 Duels and Play With Friends matches, Android
+          or tampering. During active 1v1 Duels and Play With Friends matches (13+ mode), Android
           <code>FLAG_SECURE</code> temporarily restricts screenshots and screen recording to prevent
           cheating; Slaydoku never captures, records, or transmits your screen.
         </li>
       </ul>
 
-      <h2>2. Online Multiplayer, Presence, Friend Requests &amp; Leaderboards (Google Firebase)</h2>
+      <h2>3. Online Multiplayer, Presence, Friend Requests &amp; Leaderboards (13+ Only, Google Firebase)</h2>
       <p>
-        When your device is connected to the internet and you use online features, Slaydoku uses
-        <strong>Google Firebase Realtime Database</strong> (encrypted in transit via HTTPS/TLS) strictly to
-        power multiplayer rooms, 1v1 matchmaking, friend requests, and leaderboards. No personal contact
-        information is ever uploaded. The following non-personal gameplay fields may be transmitted:
+        Online social and multiplayer features are available <strong>only to players aged 13 and older</strong>
+        (or above the applicable regional digital consent age) who pass the neutral age screen. When online,
+        Slaydoku uses <strong>Google Firebase Realtime Database</strong> (encrypted in transit via HTTPS/TLS)
+        strictly to power multiplayer rooms, 1v1 matchmaking, friend requests, and leaderboards. No personal
+        contact information is ever uploaded. The following non-personal gameplay fields may be transmitted
+        for 13+ players:
       </p>
       <ul>
         <li>
@@ -155,51 +207,45 @@
         </li>
       </ul>
 
-      <h2>3. Advertising &amp; Consent Management (Google AdMob)</h2>
+      <h2>4. Advertising &amp; Consent Management (Google AdMob)</h2>
       <p>
-        Slaydoku uses <strong>Google AdMob</strong> (Google Mobile Ads SDK) to display strictly optional
-        rewarded video ads (only when you explicitly tap to watch an ad for an in-game reward or hint) and
-        occasional skippable interstitial ads between completed matches (never mid-puzzle and never between
-        live rematches). Google Mobile Ads SDK may collect and process the following categories for ad
-        delivery, frequency capping, analytics, fraud prevention, and&mdash;where permitted by your consent
-        choices&mdash;personalized advertising:
+        Slaydoku uses <strong>Google AdMob</strong> (Google Mobile Ads SDK&mdash;a Google Play Families
+        Self-Certified Ads SDK) to display strictly optional rewarded video ads (only when you explicitly tap
+        to watch an ad for an in-game reward or hint) and occasional skippable interstitial ads between
+        completed matches (never mid-puzzle and never between live rematches). All ad requests across all age
+        groups enforce a <strong>General (<code>G</code>)</strong> maximum ad content rating.
       </p>
       <ul>
-        <li><strong>Approximate location</strong> (derived from your IP address)</li>
-        <li><strong>App interactions</strong> (such as ad impressions, views, and clicks)</li>
-        <li><strong>Diagnostics</strong> (crash logs and performance telemetry)</li>
-        <li><strong>Device or other IDs</strong> (including the Android Advertising ID and App Set ID)</li>
-      </ul>
-      <ul>
+        <li>
+          <strong>For Child Users (Under 13 / Families-Safe Mode):</strong> Ad requests are tagged as
+          child-directed (<code>tagForChildDirectedTreatment = true</code>,
+          <code>tagForUnderAgeOfConsent = true</code>) and restricted to non-personalized, contextual ads
+          only without collecting or transmitting the Android Advertising ID (AAID), or ads are disabled.
+        </li>
+        <li>
+          <strong>For Older Users (13+ / Above Digital Consent Age):</strong> Subject to regional consent
+          choices, Google Mobile Ads SDK may process approximate location (from IP address), app interactions
+          (ad impressions, views, clicks), diagnostics (crash logs and performance telemetry), and device or
+          other IDs (Android Advertising ID and App Set ID) for ad delivery, frequency capping, fraud
+          prevention, and&mdash;where consented&mdash;personalized ads.
+        </li>
+        <li>
+          <strong>In-App Consent Management (Google UMP, 13+):</strong> Where required by regional laws
+          (including EEA, UK, and Switzerland GDPR/FADP and applicable US state privacy laws), Slaydoku
+          requests consent before initializing ads for older users. Manage or withdraw ad consent anytime
+          under <em>Settings &rarr; Privacy &amp; Ad Settings</em>.
+        </li>
+        <li>
+          <strong>Device-Level Ad Controls (13+):</strong> Reset or delete your Android Advertising ID
+          anytime in Android under <em>Settings &rarr; Privacy &rarr; Ads</em>.
+        </li>
         <li>
           Google Advertising Privacy &amp; Terms:
           <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">
             https://policies.google.com/technologies/ads
           </a>
         </li>
-        <li>
-          <strong>In-App Consent Management (Google UMP):</strong> Where required by regional laws (including
-          EEA, UK, and Switzerland GDPR/FADP and applicable US state privacy laws), Slaydoku requests your
-          consent before initializing ads. You can review, update, or withdraw your ad consent anytime inside
-          Slaydoku under <em>Settings &rarr; Privacy &amp; Ad Settings</em>.
-        </li>
-        <li>
-          <strong>Device-Level Ad Controls:</strong> You can reset or delete your Android Advertising ID at
-          any time in Android under <em>Settings &rarr; Privacy &rarr; Ads</em>.
-        </li>
       </ul>
-
-      <h2>4. Children&rsquo;s Privacy &amp; Target Audience (13+)</h2>
-      <p>
-        Slaydoku is a logic deduction puzzle game designed and intended for a general audience aged
-        <strong>13 and older</strong> (or the applicable digital consent age in your country) and is
-        <strong>not</strong> directed to children under 13. We do not knowingly collect personal information
-        from children under 13. All ad requests enforce a <strong>General (<code>G</code>)</strong> maximum ad
-        content rating. If you are a parent or legal guardian and believe a child under 13 has provided
-        information through Slaydoku, please contact us at
-        <a href="mailto:clayvergames.support@gmail.com"><strong>clayvergames.support@gmail.com</strong></a>
-        so we can promptly investigate and remove it.
-      </p>
 
       <h2>5. Data Retention, Security &amp; Complete Data Deletion</h2>
       <ul>
@@ -208,11 +254,11 @@
           requires HTTPS/TLS encryption; cleartext HTTP traffic is disabled at the Android OS level.
         </li>
         <li>
-          <strong>Complete Local &amp; Online Data Deletion:</strong> You can permanently erase all local
-          game data AND delete your online presence record, room invite mailbox, friend-request mailbox, and
-          directory entry anytime inside Slaydoku via <em>Settings &rarr; Reset Data</em>, or by uninstalling
-          the app (which removes all local device data). You may also request deletion of any online
-          multiplayer record by emailing
+          <strong>Complete Local &amp; Online Data Deletion:</strong> You (or a parent/guardian) can
+          permanently erase all local game data AND delete any online presence record, room invite mailbox,
+          friend-request mailbox, and directory entry anytime inside Slaydoku via
+          <em>Settings &rarr; Reset Data</em>, or by uninstalling the app (which removes all local device
+          data). You may also request deletion of any online multiplayer record by emailing
           <a href="mailto:clayvergames.support@gmail.com"><strong>clayvergames.support@gmail.com</strong></a>
           with your 10-digit Player ID.
         </li>
@@ -226,10 +272,10 @@
       <h2>6. Global Regional Rights, Terms &amp; Grievance Contact</h2>
       <p>
         Depending on your jurisdiction&mdash;including the EEA, UK, and Switzerland (GDPR / UK GDPR / FADP),
-        US states (CCPA/CPRA and applicable state privacy laws), India (Digital Personal Data Protection Act /
-        DPDP), and Brazil (LGPD)&mdash;you may have rights to access, correct, delete, or withdraw consent
-        regarding data associated with your use of the app. We do not sell your personal information for
-        money.
+        US states (CCPA/CPRA, COPPA, and applicable state privacy laws), India (Digital Personal Data
+        Protection Act / DPDP), and Brazil (LGPD)&mdash;you and parents/guardians may have rights to access,
+        correct, delete, or withdraw consent regarding data associated with your use of the app. We do not
+        sell personal information.
       </p>
       <p>
         <strong>Privacy &amp; Grievance Contact:</strong> Clayver Games &mdash;
