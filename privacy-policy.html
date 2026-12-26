@@ -66,7 +66,7 @@
       <h1>Privacy Policy</h1>
       <p class="meta">
         <strong>Slaydoku</strong> by <strong>Clayver Games</strong> &bull; Android Package:
-        <code>com.slaydoku.pups</code> &bull; Effective Date: December 20, 2026
+        <code>com.slaydoku.pups</code> &bull; Effective Date: December 26, 2026
       </p>
 
       <p>
@@ -75,8 +75,9 @@
         children, families, teens, and adults. This Privacy Policy explains how Slaydoku protects children
         through a <strong>neutral age screen</strong> and <strong>Families-Safe Mode</strong>, what
         information is stored locally on your device, what non-personal gameplay data is synced for older
-        players (13+) who use online features, how Google Firebase and Google AdMob operate, and how you or
-        a parent/guardian can manage consent or permanently delete data.
+        players (13+) who use online features, how Google Firebase (Realtime Database, App Check, and
+        consented 13+ Google Analytics for Firebase) and Google AdMob operate, and how you or a
+        parent/guardian can manage consent or permanently delete data.
       </p>
 
       <div class="summary-box">
@@ -84,9 +85,10 @@
         microphone, SMS, or GPS location required. On first launch, a <strong>neutral age screen</strong>
         configures the experience appropriately: players under 13 (or the regional digital consent age) are
         placed in <strong>Families-Safe Mode</strong> (offline-only solo play, no free-text usernames or
-        stranger multiplayer, zero Android Advertising ID transmission, and strictly child-directed
-        non-personalized General <code>G</code> ads via a Google Play Families Self-Certified Ads SDK&mdash;or
-        no ads). Delete all local and online data anytime under <em>Settings &rarr; Reset Data</em>.
+        stranger multiplayer, zero Android Advertising ID transmission, zero Firebase Analytics collection,
+        and strictly child-directed non-personalized General <code>G</code> ads via a Google Play
+        Families Self-Certified Ads SDK&mdash;or no ads). Delete all local and online data anytime under
+        <em>Settings &rarr; Reset Data</em>.
       </div>
 
       <h2>1. Mixed Audience, Neutral Age Screen &amp; Children&rsquo;s Privacy (Families-Safe Mode)</h2>
@@ -103,10 +105,12 @@
           is stored strictly locally on-device and is never uploaded to our servers.
         </li>
         <li>
-          <strong>Zero Personal Information &amp; Zero Persistent Ad Identifiers for Children:</strong> In
-          <strong>Families-Safe Mode</strong> (for users under 13 or the applicable digital consent age),
+          <strong>Zero Personal Information, Zero Analytics &amp; Zero Persistent Ad Identifiers for Children:</strong>
+          In <strong>Families-Safe Mode</strong> (for users under 13 or the applicable digital consent age),
           Slaydoku does <strong>not</strong> collect, transmit, or share personal information, Android
-          Advertising ID (AAID), App Set ID, or behavioral tracking identifiers.
+          Advertising ID (AAID), App Set ID, or behavioral tracking identifiers. Google Analytics for Firebase
+          remains strictly disabled (<code>firebase_analytics_collection_enabled = false</code> and all Google
+          Consent Mode v2 signals denied).
         </li>
         <li>
           <strong>Google Play Families Self-Certified Ads Only:</strong> Slaydoku uses only
@@ -207,13 +211,50 @@
         </li>
       </ul>
 
-      <h2>4. Advertising &amp; Consent Management (Google AdMob)</h2>
+      <h2>4. Gameplay &amp; Ad Analytics (13+ Consented Only &mdash; Google Analytics for Firebase)</h2>
       <p>
-        Slaydoku uses <strong>Google AdMob</strong> (Google Mobile Ads SDK&mdash;a Google Play Families
-        Self-Certified Ads SDK) to display strictly optional rewarded video ads (only when you explicitly tap
-        to watch an ad for an in-game reward or hint) and occasional skippable interstitial ads between
-        completed matches (never mid-puzzle and never between live rematches). All ad requests across all age
-        groups enforce a <strong>General (<code>G</code>)</strong> maximum ad content rating.
+        To measure onboarding drop-off, game stability, puzzle pacing, and ad performance without collecting
+        personal contact details, Slaydoku uses <strong>Google Analytics for Firebase</strong> strictly for
+        verified older players (<strong>13+</strong> or above the applicable regional digital consent age)
+        who have completed Google UMP consent allowing measurement and ads:
+      </p>
+      <ul>
+        <li>
+          <strong>What Is Measured (13+ Consented Only):</strong> Pseudonymous app-interaction and gameplay
+          funnel events&mdash;such as neutral age-gate completion, walkthrough and Stage 1&ndash;5
+          progression, Daily Pup and 1v1 Duel match starts/completions, rewarded and interstitial ad
+          milestones, and automatic Google AdMob <code>ad_impression</code> revenue attribution&mdash;governed
+          by <strong>Google Consent Mode v2</strong> (<code>analytics_storage</code>,
+          <code>ad_storage</code>, <code>ad_user_data</code>, and <code>ad_personalization</code>).
+        </li>
+        <li>
+          <strong>Strictly Disabled for Children (&lt;13) &amp; Unverified Sessions:</strong> At app launch
+          before the neutral age screen completes, and permanently in <strong>Families-Safe Mode</strong>,
+          Firebase Analytics stays turned off (<code>firebase_analytics_collection_enabled = false</code>)
+          with all Google Consent Mode v2 signals denied.
+        </li>
+        <li>
+          <strong>Control &amp; Reset:</strong> Updating your choices under
+          <em>Settings &rarr; Privacy &amp; Ad Settings</em> updates Google Consent Mode signals immediately,
+          and selecting <em>Settings &rarr; Reset Data</em> wipes the local Firebase Analytics app-instance
+          ID (<code>resetAnalyticsData()</code>) along with your game data.
+        </li>
+        <li>
+          How Google Uses Data from Partner Apps:
+          <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">
+            https://policies.google.com/technologies/partner-sites
+          </a>
+        </li>
+      </ul>
+
+      <h2>5. Advertising &amp; Consent Management (Google AdMob)</h2>
+      <p>
+        Slaydoku uses <strong>Google AdMob</strong> (Google Mobile Ads SDK&mdash;a Google Play
+        Families Self-Certified Ads SDK) to display strictly optional rewarded video ads (only when you explicitly tap
+        to watch an ad for an in-game reward, hint, or single-match free entry into the starter 200-coin 1v1
+        arena without awarding wallet coins) and occasional skippable interstitial ads between completed
+        matches (never mid-puzzle, never between live rematches, and no banner ads). All ad requests across
+        all age groups enforce a <strong>General (<code>G</code>)</strong> maximum ad content rating.
       </p>
       <ul>
         <li>
@@ -247,29 +288,30 @@
         </li>
       </ul>
 
-      <h2>5. Data Retention, Security &amp; Complete Data Deletion</h2>
+      <h2>6. Data Retention, Security &amp; Complete Data Deletion</h2>
       <ul>
         <li>
           <strong>Encryption in Transit:</strong> All network traffic to Google Firebase and Google AdMob
           requires HTTPS/TLS encryption; cleartext HTTP traffic is disabled at the Android OS level.
         </li>
         <li>
-          <strong>Complete Local &amp; Online Data Deletion:</strong> You (or a parent/guardian) can
-          permanently erase all local game data AND delete any online presence record, room invite mailbox,
-          friend-request mailbox, and directory entry anytime inside Slaydoku via
-          <em>Settings &rarr; Reset Data</em>, or by uninstalling the app (which removes all local device
-          data). You may also request deletion of any online multiplayer record by emailing
+          <strong>Complete Local, Analytics &amp; Online Data Deletion:</strong> You (or a parent/guardian)
+          can permanently erase all local game data, reset the local Firebase Analytics app-instance ID, AND
+          delete any online presence record, room invite mailbox, friend-request mailbox, and directory entry
+          anytime inside Slaydoku via <em>Settings &rarr; Reset Data</em>, or by uninstalling the app (which
+          removes all local device data). You may also request deletion of any online multiplayer record by
+          emailing
           <a href="mailto:clayvergames.support@gmail.com"><strong>clayvergames.support@gmail.com</strong></a>
           with your 10-digit Player ID.
         </li>
         <li>
-          <strong>Ephemeral Rooms &amp; AdMob Retention:</strong> Multiplayer room and matchmaking entries are
-          ephemeral and deleted or overwritten once matches conclude. Data processed by Google AdMob is
-          governed by Google&rsquo;s retention policies.
+          <strong>Ephemeral Rooms, Analytics &amp; AdMob Retention:</strong> Multiplayer room and matchmaking
+          entries are ephemeral and deleted or overwritten once matches conclude. Pseudonymous data processed
+          by Google Analytics for Firebase and Google AdMob is governed by Google&rsquo;s retention policies.
         </li>
       </ul>
 
-      <h2>6. Global Regional Rights, Terms &amp; Grievance Contact</h2>
+      <h2>7. Global Regional Rights, Terms &amp; Grievance Contact</h2>
       <p>
         Depending on your jurisdiction&mdash;including the EEA, UK, and Switzerland (GDPR / UK GDPR / FADP),
         US states (CCPA/CPRA, COPPA, and applicable state privacy laws), India (Digital Personal Data
