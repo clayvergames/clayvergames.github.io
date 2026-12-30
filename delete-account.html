@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delete Account &amp; Data — Slaydoku: Logic Grid Puzzle</title>
+  <style>
+    :root {
+      --bg: #071326;
+      --surface: #122445;
+      --surface-alt: #0c1a33;
+      --border: rgba(217, 168, 78, 0.42);
+      --gold: #ffd966;
+      --text: #eef4ff;
+      --muted: #b6c7e3;
+      --link: #6cc6ff;
+      --emerald: #5be39b;
+      --danger: #ff8a96;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(180deg, #0d2247 0%, #071326 100%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: 0 18px 42px rgba(2, 8, 20, 0.6);
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.7rem;
+      color: var(--gold);
+      line-height: 1.25;
+    }
+    .meta {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    h2 {
+      margin: 24px 0 10px;
+      font-size: 1.15rem;
+      color: var(--gold);
+    }
+    p, li {
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+    ol, ul {
+      padding-left: 22px;
+      margin: 8px 0 14px;
+    }
+    li { margin-bottom: 6px; }
+    .card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin: 14px 0;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      background: rgba(91, 227, 155, 0.16);
+      border: 1px solid rgba(91, 227, 155, 0.55);
+      color: var(--emerald);
+      margin-bottom: 8px;
+    }
+    .cta-btn {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #52b6ff 0%, #1c6bd6 100%);
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid #96ccff;
+    }
+    a { color: var(--link); }
+    nav.legal-links {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 600px) {
+      .container { padding: 20px 16px; }
+      h1 { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Delete Account &amp; Data — Slaydoku: Logic Grid Puzzle</h1>
+      <p class="meta">
+        <strong>App:</strong> Slaydoku: Logic Grid Puzzle (<code>com.slaydoku.pups</code>)<br />
+        <strong>Developer:</strong> Clayver Games &nbsp;|&nbsp;
+        <strong>Support Email:</strong> <a href="mailto:clayvergames.support@gmail.com">clayvergames.support@gmail.com</a>
+      </p>
+    </header>
+
+    <p>
+      Slaydoku does not require an email or password account. Instead, your profile is linked to a locally stored save and an anonymous 10-digit <strong>Player ID</strong> used for online multiplayer, Friends, and Ranks. You can permanently delete all local and cloud player data at any time using either method below.
+    </p>
+
+    <section class="card">
+      <span class="badge">Option 1 • Instant (Recommended)</span>
+      <h2 style="margin-top:4px;">Delete Directly Inside the App</h2>
+      <ol>
+        <li>Open <strong>Slaydoku: Logic Grid Puzzle</strong> on your Android device.</li>
+        <li>Tap the <strong>Settings</strong> (gear) icon in the top-right corner of the Home screen.</li>
+        <li>Scroll below <strong>Done</strong> and tap <strong>Delete Account &amp; Data</strong>.</li>
+        <li>Review the summary and complete the <strong>2-step confirmation</strong> (<em>Continue to Final Step → Yes, Delete Account &amp; Data</em>).</li>
+      </ol>
+      <p style="margin-bottom:0;color:var(--muted);font-size:0.9rem;">
+        Deletion completes immediately—both on-device and in Firebase Realtime Database—and resets the app to a fresh install state.
+      </p>
+    </section>
+
+    <section class="card">
+      <span class="badge" style="background:rgba(108,198,255,0.16);border-color:rgba(108,198,255,0.55);color:#8ad4ff;">Option 2 • If Uninstalled</span>
+      <h2 style="margin-top:4px;">Request Online / Email Deletion</h2>
+      <p>
+        If you have already uninstalled Slaydoku and want us to remove your online Firebase profile records manually, send a deletion request by email:
+      </p>
+      <ul>
+        <li><strong>Email:</strong> <a href="mailto:clayvergames.support@gmail.com?subject=Slaydoku%20Account%20%26%20Data%20Deletion%20Request">clayvergames.support@gmail.com</a></li>
+        <li><strong>Subject:</strong> <code>Slaydoku Account &amp; Data Deletion Request</code></li>
+        <li><strong>Include:</strong> Your 10-digit <strong>Player ID</strong> (and display name, if remembered) so we can locate your anonymous Firebase presence and Ranks entry.</li>
+      </ul>
+      <a class="cta-btn" href="mailto:clayvergames.support@gmail.com?subject=Slaydoku%20Account%20%26%20Data%20Deletion%20Request&body=Please%20permanently%20delete%20all%20online%20data%20associated%20with%20my%20Slaydoku%20Player%20ID%3A%0A%0A10-Digit%20Player%20ID%3A%20%0ADisplay%20Name%20(optional)%3A%20">
+        Send Deletion Request Email
+      </a>
+      <p style="margin-top:10px;margin-bottom:0;color:var(--muted);font-size:0.88rem;">
+        Verified email deletion requests are processed within <strong>7 business days</strong> (and no later than 30 days) with confirmation sent back to your email.
+      </p>
+    </section>
+
+    <h2>What Data Is Permanently Deleted</h2>
+    <ul>
+      <li><strong>On-Device Save &amp; Security Keys:</strong> Campaign stage progress, Daily Pups streaks, virtual currencies (Coins, Diamonds, Tickets, Hints), unlocked cosmetics, settings, safety block/report list, and Android Keystore save signature.</li>
+      <li><strong>Firebase Realtime Database Records:</strong> Your anonymous 10-digit Player ID online presence beacon, direct room invite mailbox, bidirectional friend-request mailbox, and Global Ranks directory entry.</li>
+      <li><strong>Local Analytics Instance:</strong> Your local Google Analytics for Firebase app-instance ID is reset via <code>resetAnalyticsData()</code>.</li>
+    </ul>
+
+    <h2>Data Retention Summary</h2>
+    <ul>
+      <li><strong>Deleted Immediately:</strong> Local saves and all Firebase player records deleted via in-app <em>Delete Account &amp; Data</em>.</li>
+      <li><strong>Automatic 12-Hour Expiry:</strong> Ephemeral Play With Friends rooms are automatically deleted from Firebase within 12 hours of creation.</li>
+      <li><strong>Non-Personal Aggregate Data:</strong> De-identified, aggregated crash or gameplay totals already rolled up in Firebase Analytics cannot be linked back to an individual device and expire per Google Analytics standard retention limits.</li>
+    </ul>
+
+    <nav class="legal-links">
+      <a href="./privacy-policy.html">Privacy Policy</a>
+      <a href="./terms-of-service.html">Terms &amp; Conditions</a>
+      <a href="https://clayvergames.github.io">Home</a>
+    </nav>
+  </main>
+</body>
+</html>
