@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clayver Games — Creators of Slaydoku</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #0D2247 0%, #153B6E 50%, #0B1F3A 100%);
+      color: #FFFFFF;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .container {
+      width: 100%;
+      max-width: 560px;
+      background: linear-gradient(180deg, #1B3661 0%, #112344 100%);
+      border: 2px solid #E2B254;
+      border-radius: 24px;
+      padding: 36px 28px;
+      box-shadow: 0 20px 48px rgba(2, 8, 22, 0.65);
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(226, 178, 84, 0.14);
+      border: 1px solid rgba(226, 178, 84, 0.55);
+      color: #FFD966;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .tagline {
+      color: #B8CBE8;
+      font-size: 15px;
+      line-height: 1.55;
+      margin-bottom: 28px;
+    }
+    .tagline strong { color: #FFD966; }
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: #FFFFFF;
+      background: #0E1F3D;
+      border: 1.5px solid rgba(226, 178, 84, 0.4);
+      border-radius: 14px;
+      padding: 15px 18px;
+      font-weight: 600;
+      font-size: 15px;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .link-card:hover {
+      transform: translateY(-2px);
+      border-color: #FFD966;
+      background: #142B52;
+    }
+    .link-card span.arrow {
+      color: #FFD966;
+      font-size: 18px;
+    }
+    .link-card.danger {
+      border-color: rgba(255, 110, 110, 0.4);
+    }
+    .link-card.danger:hover {
+      border-color: #FF7A7A;
+    }
+    .support {
+      padding-top: 20px;
+      border-top: 1px solid rgba(226, 178, 84, 0.22);
+      font-size: 14px;
+      color: #B8CBE8;
+    }
+    .support a {
+      color: #FFD966;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .support a:hover { text-decoration: underline; }
+    .footer {
+      margin-top: 16px;
+      font-size: 12px;
+      color: #7E96BD;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="badge">Mobile Puzzle Game Studio</div>
+    <h1>Clayver Games</h1>
+    <p class="tagline">
+      Independent mobile puzzle game studio — creators of <strong>Slaydoku</strong>.
+    </p>
+
+    <nav class="links" aria-label="Legal and account links">
+      <a class="link-card" href="https://clayvergames.github.io/privacy-policy.html">
+        <span>Privacy Policy</span>
+        <span class="arrow">&rarr;</span>
+      </a>
+      <a class="link-card" href="https://clayvergames.github.io/terms-of-service.html">
+        <span>Terms &amp; Conditions</span>
+        <span class="arrow">&rarr;</span>
+      </a>
+      <a class="link-card danger" href="https://clayvergames.github.io/delete-account.html">
+        <span>Delete Account &amp; Data</span>
+        <span class="arrow">&rarr;</span>
+      </a>
+    </nav>
+
+    <div class="support">
+      Support &amp; inquiries:
+      <a href="mailto:clayvergames.support@gmail.com">clayvergames.support@gmail.com</a>
+    </div>
+    <p class="footer">&copy; 2026 Clayver Games. All rights reserved.</p>
+  </main>
+</body>
+</html>
